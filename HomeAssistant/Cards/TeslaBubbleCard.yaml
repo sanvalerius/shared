@@ -1,0 +1,217 @@
+type: custom:vehicle-status-card
+name: Tesla Model Y
+images:
+  - image: /api/image/serve/58d055f1de28be83bf448fa0cd6993ec/original
+layout_config:
+  button_grid:
+    rows: 2
+    columns: 2
+    swipe: false
+  images_swipe:
+    height: 150
+    effect: coverflow
+    speed: 1000
+    autoplay: false
+    hide_pagination: false
+  section_order:
+    - indicators
+    - images
+    - range_info
+    - mini_map
+    - buttons
+  range_info_config:
+    layout: row
+  hide_card_name: false
+  theme_config:
+    theme: Bubble-Steph
+mini_map:
+  device_tracker: device_tracker.mytesla_location_tracker
+  enable_popup: true
+  use_zone_name: false
+  hide_map_address: false
+  entities:
+    - entity: device_tracker.mytesla_location_tracker
+  theme_mode: auto
+  map_zoom: 14
+indicator_rows:
+  - row_items:
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        show_entity_picture: false
+        include_state_template: false
+        tap_action:
+          action: more-info
+        entity: lock.mytesla_doors
+      - type: group
+        name: Pneus
+        icon: mdi:tire
+        items:
+          - entity: sensor.mytesla_tpms_front_left
+          - entity: sensor.mytesla_tpms_front_right
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: sensor.mytesla_tpms_rear_left
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: sensor.mytesla_tpms_rear_right
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+        include_state_template: true
+        state_content:
+          - state_template
+        show_icon: true
+        show_name: true
+        show_state: false
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        show_entity_picture: true
+        include_state_template: false
+        tap_action:
+          action: none
+        entity: cover.mytesla_trunk
+        double_tap_action:
+          action: toggle
+      - type: group
+        name: Heat
+        icon: mdi:car-seat-heater
+        items:
+          - entity: select.mytesla_heated_steering_wheel
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: select.mytesla_heated_seat_left
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: select.mytesla_heated_seat_right
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: select.mytesla_heated_seat_rear_left
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: select.mytesla_heated_seat_rear_center
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: select.mytesla_heated_seat_rear_right
+            show_state: true
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: more-info
+          - entity: climate.mytesla_hvac_climate_system
+        include_state_template: true
+        state_content:
+          - state_template
+        show_state: false
+    alignment: justify
+range_info:
+  - energy_level:
+      entity: sensor.mytesla_battery
+      value_position: outside
+      hold_action:
+        action: more-info
+    charging_entity: binary_sensor.mytesla_charger
+    progress_color: "#51e1fe"
+    color_thresholds:
+      - value: 0
+        color: "#ff2424"
+      - value: 20
+        color: "#fe9634"
+      - value: 50
+        color: "#43d7f4"
+      - value: 80
+        color: "#34feb1"
+      - value: 90
+        color: "#9935fd"
+    color_blocks: false
+    range_level:
+      entity: sensor.mytesla_range
+    charge_target_entity: number.mytesla_charge_limit
+    charge_target_tooltip: false
+    bar_background: "#807080"
+  - energy_level:
+      entity: number.mytesla_charge_limit
+      hide_icon: false
+      value_position: outside
+    charging_entity: number.mytesla_charge_limit
+    progress_color: "#c5244f"
+    range_level:
+      entity: sensor.mytesla_odometer
+      value_position: outside
+    bar_height: 1
+    bar_width: 1
+    bar_radius: 20
+button_cards:
+  - entity: lock.mytesla_charge_port_latch
+    show_icon: true
+    show_primary: true
+    show_secondary: true
+    layout: horizontal
+    button_type: action
+    tap_action:
+      action: more-info
+    card_type: default
+    icon_type: icon
+    primary_info: name
+    color: state
+  - show_icon: true
+    show_primary: true
+    show_secondary: true
+    layout: horizontal
+    button_type: action
+    tap_action:
+      action: more-info
+    card_type: default
+    icon_type: icon
+    primary_info: name
+    entity: switch.mytesla_charger
+    hide_button: false
+    state_color: true
+    state_content:
+      - state
+    transparent: false
+    color: state
+    include_state_template: false
+    sub_card:
+      tire_card:
+        horizontal: false
+        hide_rotation_button: false
+        image_size: 100
+        value_size: 100
+        top: 50
+        left: 50
+        front_left:
+          entity: sensor.mytesla_tpms_front_left
+        front_right:
+          entity: sensor.mytesla_tpms_front_right
+        rear_left:
+          entity: sensor.mytesla_tpms_rear_left
+        rear_right:
+          entity: sensor.mytesla_tpms_rear_right
+        title: tire
